@@ -1,0 +1,14 @@
+services:
+  pyspark-pipeline:
+    build: .
+    container_name: nyc-mobility-data-lakehouse
+    volumes:
+      - ./data:/app/data
+      - ./reports:/app/reports
+      - ./config:/app/config
+      - ./src:/app/src
+      - ./tests:/app/tests
+    environment:
+      - PYSPARK_PYTHON=python3
+      - PYSPARK_DRIVER_PYTHON=python3
+    command: pytest -v
