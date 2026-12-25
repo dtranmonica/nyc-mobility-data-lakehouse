@@ -1,0 +1,48 @@
+# ============================================================
+# NYC Mobility Lakehouse - Pipeline Configuration
+# ============================================================
+
+project:
+  name: "nyc-mobility-data-lakehouse"
+  timezone: "America/New_York"
+
+# Target months to ingest
+ingestion:
+  year: 2025
+  months: [1]
+  service_types:
+    - "yellow"
+    - "green"
+    - "fhvhv"
+  
+# Local storage paths (Medallion Architecture)
+paths:
+  bronze_dir: "data/bronze"
+  silver_dir: "data/silver"
+  gold_dir: "data/gold"
+  quarantine_dir: "data/quarantine"
+  metadata_file: "data/metadata/etl_metadata.json"
+  reports_dir: "reports"
+
+# External data source endpoints
+sources:
+  nyc_tlc_base_url: "https://d37ci6vzurychx.cloudfront.net/trip-data"
+  taxi_zone_lookup_url: "https://d37ci6vzurychx.cloudfront.net/misc/taxi_zone_lookup.csv"
+  open_meteo_url: "https://archive-api.open-meteo.com/v1/archive"
+  nager_data_base_url: "https://date.nager.at/api/v3/PublicHolidays"
+
+# Coordinates for Central Park/ Midtown Manhattan weather reference
+weather:
+  latitude: 40.7831
+  longitude: -73.9712
+  hourly_variables:
+    - "temperature_2m"
+    - "precipitation"
+    - "rain"
+    - "snowfall"
+    - "weather_code"
+    - "wind_speed_10m"
+
+holidays:
+  country_code: "US"
+  state_code: "US-NY"
